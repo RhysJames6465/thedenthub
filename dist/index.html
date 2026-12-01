@@ -4640,6 +4640,10 @@
       transition: border-color .2s var(--rr-ease), color .2s var(--rr-ease);
     }
 
+    .ft-fb-btn {
+      margin-left: 10px;
+    }
+
     .ft-ig-btn:hover,
     .ft-ig-btn:focus-visible {
       border-color: var(--rr-cyan);
@@ -4999,6 +5003,7 @@
     },
     "sameAs": [
       "https://www.instagram.com/thedenthub.sydney/",
+      "https://www.facebook.com/p/The-Dent-Hub-Sydney-61588700786406/",
       "https://maps.google.com/?cid=17827509278609156511"
     ],
     "aggregateRating": {
@@ -5624,6 +5629,18 @@
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
+          <a
+            class="ft-ig-btn ft-fb-btn"
+            id="ftFbLink"
+            href="https://www.facebook.com/p/The-Dent-Hub-Sydney-61588700786406/"
+            target="_blank"
+            rel="noopener"
+            aria-label="The Dent Hub on Facebook"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
             </svg>
           </a>
         </div>
@@ -8697,6 +8714,7 @@
         email: "Contact@thedenthub.net.au",
         abn: "94 636 300 537",
         instagram: "https://www.instagram.com/thedenthub.sydney/",
+        facebook: "https://www.facebook.com/p/The-Dent-Hub-Sydney-61588700786406/",
         googleReviews: "https://maps.google.com/?cid=17827509278609156511",
         area: "Sydney metro",
         hours: null
@@ -8712,7 +8730,7 @@
           schemaData.logo = window.location.origin + '/logo.svg';
           schemaData.telephone = '+61403425670';
           schemaData.email = DENT_HUB_CONFIG.email;
-          schemaData.sameAs = [DENT_HUB_CONFIG.instagram, DENT_HUB_CONFIG.googleReviews];
+          schemaData.sameAs = [DENT_HUB_CONFIG.instagram, DENT_HUB_CONFIG.facebook, DENT_HUB_CONFIG.googleReviews];
           schemaEl.textContent = JSON.stringify(schemaData, null, 2);
         } catch (err) {}
       }
