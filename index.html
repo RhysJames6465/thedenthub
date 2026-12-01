@@ -23,10 +23,25 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
   <link rel="preload" as="image" href="/media/hero-car-poster.webp" fetchpriority="high" />
+  <!-- Start the car download with the page, not after three.js loads.
+       Same model choice as the 3D script (isLowSpec), so only one file downloads. -->
+  <script>
+    (function () {
+      var low = window.innerWidth < 1100 ||
+        (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4);
+      var l = document.createElement('link');
+      l.rel = 'preload';
+      l.as = 'fetch';
+      l.type = 'model/gltf-binary';
+      l.crossOrigin = 'anonymous';
+      l.href = low ? '/models/car-mobile.glb' : '/models/car-desktop.glb';
+      document.head.appendChild(l);
+    })();
+  </script>
   <link rel="preload" as="image" href="/assets/aistudio/logo_a489970d.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" />
+  <!-- Self-hosted fonts (OFL, from @fontsource): no third-party requests -->
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope-latin-wght-normal.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/public-sans-latin-wght-normal.woff2" crossorigin />
 
   <script type="importmap">
   {
@@ -38,6 +53,30 @@
   </script>
 
   <style>
+    @font-face {
+      font-family: "Manrope";
+      font-style: normal;
+      font-display: swap;
+      font-weight: 200 800;
+      src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2-variations");
+    }
+
+    @font-face {
+      font-family: "Public Sans";
+      font-style: normal;
+      font-display: swap;
+      font-weight: 100 900;
+      src: url("/fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations");
+    }
+
+    @font-face {
+      font-family: "Anton";
+      font-style: normal;
+      font-display: swap;
+      font-weight: 400;
+      src: url("/fonts/anton-latin-400-normal.woff2") format("woff2");
+    }
+
     :root {
       --bg: #07080a;
       --bg-2: #0d0f12;
@@ -595,7 +634,8 @@
     }
 
     .bg2 {
-      background-image: url("/media/hero-bg-2.webp");
+      /* Drawn in CSS: the old 6 KB bitmap broke into compression blocks at full size */
+      background-image: radial-gradient(ellipse 46% 58% at 48% 42%, #c2c6cb 0%, #9a9fa4 16%, #5d6266 36%, #2a2d30 58%, #111315 78%, #050607 100%);
       opacity: 0;
     }
 
@@ -6394,7 +6434,12 @@
     }
 
     // 1. Particles (1400 desktop, 420 below 1100px, disabled under reduced-motion)
-    const PARTICLE_COUNT = reducedMotion ? 0 : (window.innerWidth < 1100 ? 420 : 1400);
+    // Hover-car effects from the template (smoke puffs, shockwave rings, jet glows,
+    // particles). Off: the low-alpha additive haze banded into grey blocks, the
+    // effects don't fit a dent repair business, and they cost GPU time on phones.
+    // Set to true to restore.
+    const HOVER_FX = false;
+    const PARTICLE_COUNT = (reducedMotion || !HOVER_FX) ? 0 : (window.innerWidth < 1100 ? 420 : 1400);
     let activeParticleCount = PARTICLE_COUNT;
     const pPositions = PARTICLE_COUNT ? new Float32Array(PARTICLE_COUNT * 3) : null;
     const pSizes = PARTICLE_COUNT ? new Float32Array(PARTICLE_COUNT) : null;
@@ -6813,7 +6858,7 @@
       const mount = currentMountEl || stickyEl;
       const w = mount.clientWidth || window.innerWidth;
       const h = mount.clientHeight || window.innerHeight;
-      const maxDpr = isLowSpec || window.innerWidth < 1100 ? 1.5 : 2;
+      const maxDpr = dprCap != null ? dprCap : (isLowSpec || window.innerWidth < 1100 ? 1.5 : 2);
       const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       renderer.setPixelRatio(dpr);
       renderer.setSize(w, h, false);
@@ -6936,6 +6981,27 @@
     let pNow = pinnedP !== null ? pinnedP : 0;
     let prevCy = 0;
     let lastTime = performance.now();
+
+    // Adaptive sharpness: if a phone or low-spec laptop can't hold ~40 fps,
+    // step render resolution down (1.5x -> 1.25x -> 1x) rather than stutter.
+    var dprCap = null; // var: handleResize() can run before this line
+    let ftSum = 0;
+    let ftCount = 0;
+    function watchFrameTime(ms) {
+      if (!(isLowSpec || window.innerWidth < 1100)) return;
+      if (ms > 200) return; // tab switch or first frame, not real frame cost
+      ftSum += ms;
+      ftCount += 1;
+      if (ftCount < 90) return;
+      const avg = ftSum / ftCount;
+      ftSum = 0;
+      ftCount = 0;
+      const current = renderer.getPixelRatio();
+      if (avg > 25 && current > 1.01) {
+        dprCap = Math.max(1, current - 0.25);
+        handleResize();
+      }
+    }
     let elapsed = 0;
     const _upVec = new THREE.Vector3();
 
@@ -7034,7 +7100,7 @@
     }
 
     function updateEffects(dt, cy, thrust) {
-      if (reducedMotion) {
+      if (reducedMotion || !HOVER_FX) {
         if (particlePoints) particlePoints.visible = false;
         for (let i = 0; i < hazePool.length; i++) hazePool[i].mesh.visible = false;
         for (let i = 0; i < ringPool.length; i++) ringPool[i].mesh.visible = false;
@@ -7269,8 +7335,10 @@
 
     function frame() {
       const now = performance.now();
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      const rawMs = now - lastTime;
+      const dt = Math.min(0.05, Math.max(0.001, rawMs / 1000));
       lastTime = now;
+      watchFrameTime(rawMs);
       elapsed += dt;
 
       const targetP = syncActiveMountAndTargetP();
