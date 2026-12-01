@@ -4802,6 +4802,110 @@
         transition: none;
       }
     }
+
+    /* ===== Page lighting: one continuous studio =====
+       One dark base, no section dividers, spotlights only on How it works,
+       the quote form and the closing CTA. Each lit section fades back to the
+       base at its top and bottom edge, so no seams show between sections. */
+    :root {
+      --page-base: #0E1011;
+      --page-deep: #0B0D0E;
+      --page-floor: #090A0B;
+      --edge-fade: linear-gradient(to bottom, var(--page-base) 0, rgba(14, 16, 17, 0) 120px, rgba(14, 16, 17, 0) calc(100% - 180px), var(--page-base) 100%);
+      --edge-fade-deep: linear-gradient(to bottom, var(--page-deep) 0, rgba(11, 13, 14, 0) 120px, rgba(11, 13, 14, 0) calc(100% - 180px), var(--page-deep) 100%);
+    }
+
+    .rr,
+    .how,
+    .makes,
+    .assess,
+    .jonny,
+    .reviews,
+    .faq,
+    .cta-band,
+    .site-footer {
+      border-top: 0;
+    }
+
+    .jonny,
+    .reviews {
+      background: var(--page-base);
+    }
+
+    /* Before & After: fades out of the hero's black, no hard edge */
+    .rr {
+      background: linear-gradient(to bottom, var(--bg) 0, var(--page-base) 260px);
+    }
+
+    /* Spotlight 1: How it works */
+    .how {
+      background:
+        var(--edge-fade),
+        radial-gradient(ellipse 58% 440px at 50% 140px, rgba(205, 212, 216, .1) 0%, rgba(205, 212, 216, .04) 45%, rgba(205, 212, 216, 0) 80%),
+        radial-gradient(ellipse 46% 280px at 50% 420px, rgba(83, 167, 220, .055) 0%, rgba(83, 167, 220, 0) 72%),
+        var(--page-base);
+    }
+
+    /* Popular makes: panel feathers into the base */
+    .makes {
+      background: var(--page-base);
+    }
+
+    .makes::after {
+      background: linear-gradient(to bottom, var(--page-base) 0%, rgba(14, 16, 17, .88) 18%, rgba(14, 16, 17, .7) 42%, rgba(14, 16, 17, .25) 72%, var(--page-base) 100%);
+    }
+
+    /* Spotlight 2 (strongest): the quote form */
+    .assess {
+      background:
+        var(--edge-fade),
+        radial-gradient(ellipse 62% 480px at 50% 150px, rgba(205, 212, 216, .13) 0%, rgba(205, 212, 216, .05) 45%, rgba(205, 212, 216, 0) 80%),
+        radial-gradient(ellipse 50% 300px at 50% 380px, rgba(83, 167, 220, .08) 0%, rgba(83, 167, 220, 0) 72%),
+        var(--page-base);
+    }
+
+    /* FAQ recedes */
+    .faq {
+      background: linear-gradient(to bottom, var(--page-base) 0, var(--page-deep) 200px);
+    }
+
+    /* Spotlight 3: closing CTA echoes the hero studio */
+    .cta-band {
+      background:
+        var(--edge-fade-deep),
+        radial-gradient(ellipse 56% 380px at 50% 45%, rgba(205, 212, 216, .11) 0%, rgba(205, 212, 216, .04) 45%, rgba(205, 212, 216, 0) 80%),
+        radial-gradient(ellipse 40% 200px at 50% 62%, rgba(83, 167, 220, .05) 0%, rgba(83, 167, 220, 0) 72%),
+        var(--page-deep);
+    }
+
+    .site-footer {
+      background: linear-gradient(to bottom, var(--page-deep) 0, var(--page-floor) 160px);
+    }
+
+    /* Phones: narrower, softer pools so text contrast stays high */
+    @media (max-width: 767px) {
+      .how {
+        background:
+          var(--edge-fade),
+          radial-gradient(ellipse 120% 320px at 50% 120px, rgba(205, 212, 216, .085) 0%, rgba(205, 212, 216, .03) 45%, rgba(205, 212, 216, 0) 80%),
+          var(--page-base);
+      }
+
+      .assess {
+        background:
+          var(--edge-fade),
+          radial-gradient(ellipse 120% 360px at 50% 130px, rgba(205, 212, 216, .1) 0%, rgba(205, 212, 216, .035) 45%, rgba(205, 212, 216, 0) 80%),
+          radial-gradient(ellipse 100% 240px at 50% 380px, rgba(83, 167, 220, .065) 0%, rgba(83, 167, 220, 0) 72%),
+          var(--page-base);
+      }
+
+      .cta-band {
+        background:
+          var(--edge-fade-deep),
+          radial-gradient(ellipse 120% 300px at 50% 45%, rgba(205, 212, 216, .095) 0%, rgba(205, 212, 216, .03) 45%, rgba(205, 212, 216, 0) 80%),
+          var(--page-deep);
+      }
+    }
   </style>
   <script type="application/ld+json">
   {
