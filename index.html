@@ -9,6 +9,13 @@
   <meta property="og:description" content="Mobile paintless dent repair across Sydney. Dents out, factory paint stays. Send photos of your dent for a quote." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <!-- Share image: absolute URL to staging; switch to the real domain at launch -->
+  <meta property="og:url" content="https://thedenthub.srv1636774.hstgr.cloud/" />
+  <meta property="og:image" content="https://thedenthub.srv1636774.hstgr.cloud/media/og-share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Dent Hub: mobile paintless dent repair across Sydney" />
+  <meta name="twitter:image" content="https://thedenthub.srv1636774.hstgr.cloud/media/og-share.jpg" />
   <meta name="theme-color" content="#141617" />
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -4906,6 +4913,36 @@
       background: linear-gradient(to bottom, var(--page-deep) 0, var(--page-floor) 160px);
     }
 
+    /* Section rhythm: one spacing rule for the whole page (~160px between
+       sections on desktop, ~112px on phones); spotlight sections get a little
+       more headroom so the light has room to fall. */
+    .rr,
+    .how,
+    .makes,
+    .assess,
+    .jonny,
+    .reviews,
+    .faq,
+    .cta-band {
+      padding-top: clamp(56px, 5.5vw, 80px);
+      padding-bottom: clamp(56px, 5.5vw, 80px);
+    }
+
+    .how,
+    .assess,
+    .cta-band {
+      padding-top: clamp(72px, 7vw, 104px);
+    }
+
+    /* Heading lines read as strike-throughs; the How it works line carries the motif */
+    .rr-lines,
+    .jonny-lines,
+    .reviews-lines,
+    .faq-lines,
+    .cta-band-lines {
+      display: none;
+    }
+
     /* Phones: narrower, softer pools so text contrast stays high */
     @media (max-width: 767px) {
       .how {
@@ -5185,7 +5222,7 @@
           <div class="rr-head-copy">
             <p class="rr-eyebrow">Real repairs</p>
             <h2 id="rrHeading">Before and after. Nothing touched up.</h2>
-            <p class="rr-intro">Every photo here is Jonny's own work, shown exactly as shot.</p>
+            <p class="rr-intro">Real repairs from Jonny's own jobs.</p>
           </div>
 
           <div class="rr-rating-wrap">
