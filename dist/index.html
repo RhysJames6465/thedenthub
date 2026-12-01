@@ -745,10 +745,7 @@
       line-height: 1.04;
       letter-spacing: -.025em;
       font-weight: 800;
-      background: linear-gradient(180deg, #ffffff 0%, #d9dce0 45%, #8f959c 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: #F3F4F1;
     }
 
     .hero p {
@@ -3601,6 +3598,7 @@
     .jonny-tile-v a {
       display: inline-flex;
       align-items: center;
+      min-height: 32px;
       color: var(--rr-ink);
       text-decoration: underline;
       text-decoration-color: rgba(83, 167, 220, .55);
@@ -5061,6 +5059,22 @@
           "@type": "Answer",
           "text": "It depends on the dent. Smaller dents are often quick, and larger ones take longer. A deep tailgate dent in Jonny's footage took about five hours."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "Can every dent be fixed without paint?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not always. If the paint is cracked or the metal is badly stretched, paintless repair may not suit, and Jonny will tell you from your photos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you repair hail damage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes."
+        }
       }
     ]
   }
@@ -5073,7 +5087,7 @@
     "url": "https://thedenthub.net.au",
     "telephone": "+61403425670",
     "email": "Contact@thedenthub.net.au",
-    "logo": "https://thedenthub.net.au/logo.svg",
+    "logo": "https://thedenthub.net.au/assets/aistudio/logo_a489970d.svg",
     "areaServed": {
       "@type": "City",
       "name": "Sydney"
@@ -5221,7 +5235,7 @@
         <div class="panel side" id="pSide">
           <div class="side-title">
             <div class="eyebrow">Mobile dent repair · Sydney metro</div>
-            <h2>Dents gone.<br>Paint untouched.</h2>
+            <h2>Worked out from behind the panel.</h2>
             <p>Car park dents, creases and larger smash dents, repaired without paint at your home or workplace.</p>
           </div>
         </div>
@@ -5263,7 +5277,7 @@
 
           <div class="rr-head-copy">
             <p class="rr-eyebrow">Real repairs</p>
-            <h2 id="rrHeading">Before and after. Nothing touched up.</h2>
+            <h2 id="rrHeading">Before and after, panel by panel.</h2>
             <p class="rr-intro">Real repairs from Jonny's own jobs.</p>
           </div>
 
@@ -5484,7 +5498,7 @@
 
           <div class="jonny-story-card">
             <p class="jonny-story-label">Who's behind The Dent Hub</p>
-            <h3>Personal. Precise. No paint.</h3>
+            <h3>One technician, start to finish.</h3>
             <div class="jonny-story-copy">
               <p>The Dent Hub is Jonny. With 20 years in the industry, he repairs everything from small car park dents to larger smash dents, at your home or workplace across Sydney.</p>
               <p>He works the metal back to factory shape from behind the panel, without paint. What matters is the result: your original paint stays, and so does your car's finish.</p>
@@ -8832,7 +8846,7 @@
         try {
           var schemaData = JSON.parse(schemaEl.textContent);
           schemaData.url = window.location.origin;
-          schemaData.logo = window.location.origin + '/logo.svg';
+          schemaData.logo = window.location.origin + '/assets/aistudio/logo_a489970d.svg';
           schemaData.telephone = '+61403425670';
           schemaData.email = DENT_HUB_CONFIG.email;
           schemaData.sameAs = [DENT_HUB_CONFIG.instagram, DENT_HUB_CONFIG.facebook, DENT_HUB_CONFIG.googleReviews];
