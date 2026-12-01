@@ -853,8 +853,10 @@
       margin-top: 10px;
       font-family: "Public Sans", "Segoe UI", sans-serif;
       font-size: 18px;
+      font-weight: 500;
       line-height: 1.45;
-      color: #A7ADB0;
+      color: #EEF1F2;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 0 18px rgba(14, 16, 17, .85);
     }
 
     @keyframes serviceComet {
@@ -5653,12 +5655,6 @@
             img.style.objectPosition = item.position || '50% 50%';
             media.appendChild(img);
 
-            if (item.placeholder === true) {
-              var tag = document.createElement('span');
-              tag.className = 'service-card-tag';
-              tag.textContent = 'Illustrative image';
-              media.appendChild(tag);
-            }
           } else {
             var ph = document.createElement('div');
             ph.className = 'service-card-placeholder';
