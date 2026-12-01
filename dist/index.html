@@ -1909,6 +1909,215 @@
     }
 
     /* Section 5: How it works */
+    /* Popular makes strip (between How it works and the quote form) */
+    .makes {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--rr-bg);
+      color: var(--rr-ink);
+      font-family: var(--rr-body);
+      padding: clamp(72px, 9vw, 128px) 0 clamp(56px, 7vw, 96px);
+      border-top: 1px solid var(--rr-border);
+    }
+
+    .makes-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 42% 0%;
+      transform: scaleY(-1);
+      opacity: .75;
+    }
+
+    .makes::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(to bottom, var(--rr-bg) 0%, rgba(20, 22, 23, .88) 18%, rgba(20, 22, 23, .7) 42%, rgba(20, 22, 23, .25) 72%, var(--rr-bg) 100%);
+    }
+
+    .makes-head {
+      max-width: 1200px;
+      margin: 0 auto clamp(36px, 5vw, 56px);
+      padding: 0 var(--gutter);
+    }
+
+    .makes-eyebrow {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--rr-cyan);
+      margin-bottom: 10px;
+    }
+
+    .makes-head h2 {
+      font-family: var(--body);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      font-size: clamp(30px, 3.6vw, 48px);
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    .makes-intro {
+      margin-top: 14px;
+      max-width: 52ch;
+      font-size: clamp(17px, 1.3vw, 18px);
+      line-height: 1.6;
+      color: var(--rr-muted);
+    }
+
+    .makes-row {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+
+    .makes-row + .makes-row {
+      margin-top: clamp(4px, 1vw, 12px);
+    }
+
+    .makes-track {
+      display: flex;
+      width: max-content;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      animation: makes-scroll var(--makes-speed, 56s) linear infinite;
+    }
+
+    .makes-row--reverse .makes-track {
+      animation-direction: reverse;
+      --makes-speed: 64s;
+    }
+
+    .makes.is-paused .makes-track,
+    .makes-track:hover,
+    .makes-track:focus-within {
+      animation-play-state: paused;
+    }
+
+    @keyframes makes-scroll {
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .makes-track li {
+      display: flex;
+      align-items: center;
+    }
+
+    .makes-track li::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      margin: 0 clamp(18px, 2.4vw, 32px);
+      border-radius: 50%;
+      background: rgba(83, 167, 220, .55);
+    }
+
+    .makes-chip {
+      min-height: 48px;
+      padding: 4px 2px;
+      background: none;
+      border: 0;
+      font-family: var(--body);
+      font-weight: 700;
+      font-size: clamp(24px, 3.2vw, 44px);
+      letter-spacing: -.01em;
+      white-space: nowrap;
+      color: rgba(243, 244, 241, .62);
+      text-shadow: 0 2px 16px rgba(7, 8, 10, .85);
+      cursor: pointer;
+      transition: color 180ms ease;
+    }
+
+    .makes-chip:hover,
+    .makes-chip:focus-visible {
+      color: var(--rr-ink);
+    }
+
+    .makes-chip:focus-visible {
+      outline: 2px solid var(--rr-cyan);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .makes-foot {
+      max-width: 1200px;
+      margin: clamp(32px, 4vw, 48px) auto 0;
+      padding: 0 var(--gutter);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+    }
+
+    .makes-other {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 600;
+      color: var(--rr-cyan);
+    }
+
+    .makes-other:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .makes-pause {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--rr-border);
+      background: rgba(29, 32, 33, .72);
+      color: var(--rr-muted);
+      font: 600 14px/1 var(--body);
+      cursor: pointer;
+    }
+
+    .makes-pause:focus-visible {
+      outline: 2px solid var(--rr-cyan);
+      outline-offset: 3px;
+    }
+
+    .makes-note {
+      width: 100%;
+      font-size: 13px;
+      color: var(--rr-muted);
+      opacity: .8;
+    }
+
+    @media (max-width: 767px) {
+      .makes-bg {
+        object-position: 46% 0%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .makes-track {
+        animation: none;
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0 var(--gutter);
+      }
+      .makes-row {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .makes-track [aria-hidden="true"],
+      .makes-pause {
+        display: none;
+      }
+    }
+
     .how {
       position: relative;
       background: var(--rr-bg);
@@ -4581,7 +4790,7 @@
     }
   }
   </script>
-  <script type="module" crossorigin src="/assets/index-D-t-SQ__.js"></script>
+  <script type="module" crossorigin src="/assets/index-ChRZMXz8.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -4814,6 +5023,25 @@
             <span>How to film your dent (watch Jonny's video)</span>
           </button>
         </div>
+      </div>
+    </section>
+
+    <section id="makes" class="makes" aria-labelledby="makesHeading">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/media/makes-panel-1200.webp">
+        <img class="makes-bg" src="/media/makes-panel-2400.webp" alt="" width="2400" height="1018" loading="lazy" decoding="async">
+      </picture>
+      <header class="makes-head">
+        <p class="makes-eyebrow">Popular makes</p>
+        <h2 id="makesHeading">Whatever's in your driveway.</h2>
+        <p class="makes-intro">Car park dents on Australia's most popular makes, repaired without paint. Tap your car's make to start a quote.</p>
+      </header>
+      <div class="makes-row"><ul class="makes-track" data-makes="Toyota,Ford,Mazda,Kia,Hyundai,Mitsubishi,GWM,BYD,MG,Isuzu"></ul></div>
+      <div class="makes-row makes-row--reverse"><ul class="makes-track" data-makes="Tesla,Subaru,Volkswagen,Nissan,Honda,Holden,BMW,Mercedes-Benz"></ul></div>
+      <div class="makes-foot">
+        <a class="makes-other" href="#assess">Something else? Get a Quote →</a>
+        <button type="button" class="makes-pause" id="makesPause" aria-pressed="false">Pause</button>
+        <p class="makes-note">Make names describe the cars Jonny repairs. No affiliation with any manufacturer.</p>
       </div>
     </section>
 
@@ -8290,6 +8518,52 @@
           footerEl.classList.add('in-view');
         }
       }
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var section = document.getElementById('makes');
+      if (!section) return;
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var pauseBtn = document.getElementById('makesPause');
+      var userPaused = false;
+      var visible = false;
+
+      section.querySelectorAll('.makes-track').forEach(function (track) {
+        var makes = track.dataset.makes.split(',');
+        // Two copies so the -50% loop is seamless; the copy is hidden from assistive tech
+        [false, true].forEach(function (isCopy) {
+          makes.forEach(function (make) {
+            var li = document.createElement('li');
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'makes-chip';
+            btn.textContent = make;
+            btn.setAttribute('aria-label', 'Get a quote for a ' + make);
+            if (isCopy) {
+              li.setAttribute('aria-hidden', 'true');
+              btn.tabIndex = -1;
+            }
+            btn.addEventListener('click', function () {
+              document.dispatchEvent(new CustomEvent('dh:make', { detail: make }));
+              var target = document.getElementById('assess');
+              if (target) target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+            });
+            li.appendChild(btn);
+            track.appendChild(li);
+          });
+        });
+      });
+
+      function sync() {
+        section.classList.toggle('is-paused', userPaused || !visible);
+        pauseBtn.textContent = userPaused ? 'Play' : 'Pause';
+        pauseBtn.setAttribute('aria-pressed', String(userPaused));
+      }
+      pauseBtn.addEventListener('click', function () { userPaused = !userPaused; sync(); });
+      new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; sync(); }).observe(section);
+      sync();
     })();
   </script>
 </body>
