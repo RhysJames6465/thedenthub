@@ -2187,21 +2187,40 @@
       line-height: 1.6;
       color: var(--rr-muted);
       max-width: 56ch;
+      text-wrap: balance;
     }
 
     .how-stage {
       position: relative;
+      padding-top: 56px;
     }
 
-    .how-connector {
+    /* Reflection line: a dented highlight that straightens as the steps scroll past */
+    .how-line {
       position: absolute;
       left: 0;
-      top: 50%;
+      top: 0;
       width: 100%;
-      height: 80px;
-      transform: translateY(-50%);
+      height: 56px;
+      overflow: visible;
       pointer-events: none;
       z-index: 0;
+    }
+
+    .how-line path {
+      fill: none;
+      stroke-linecap: round;
+    }
+
+    .how-line-base {
+      stroke: rgba(83, 167, 220, .28);
+      stroke-width: 1.5;
+    }
+
+    .how-line-lit {
+      stroke: var(--rr-cyan);
+      stroke-width: 2;
+      filter: drop-shadow(0 0 6px rgba(83, 167, 220, .55));
     }
 
     .how-grid {
@@ -2219,18 +2238,17 @@
       border: 1px solid var(--rr-border);
       border-radius: 24px;
       padding: 28px;
-      min-height: 260px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 28px;
+      justify-content: flex-start;
+      gap: 18px;
       opacity: 0;
       transform: translateY(18px);
       transition:
         opacity .6s var(--rr-ease) var(--how-delay, 0ms),
         transform .6s var(--rr-ease) var(--how-delay, 0ms),
-        border-color .25s var(--rr-ease);
+        border-color .35s var(--rr-ease);
     }
 
     .how-card::before {
@@ -2240,7 +2258,7 @@
       pointer-events: none;
       background: radial-gradient(60% 70% at 50% 100%, rgba(83, 167, 220, .26) 0%, rgba(83, 167, 220, 0) 100%);
       opacity: 0;
-      transition: opacity .6s var(--rr-ease) var(--how-delay, 0ms);
+      transition: opacity .45s var(--rr-ease);
     }
 
     .how.in-view .how-card {
@@ -2249,7 +2267,15 @@
     }
 
     .how.in-view .how-card::before {
-      opacity: .615;
+      opacity: .25;
+    }
+
+    .how-card.is-active {
+      border-color: rgba(83, 167, 220, .55);
+    }
+
+    .how.in-view .how-card.is-active::before {
+      opacity: 1;
     }
 
     .how-card:hover,
@@ -2257,25 +2283,21 @@
       border-color: rgba(83, 167, 220, .4);
     }
 
-    .how-card:hover::before,
-    .how-card:focus-within::before {
-      opacity: 1;
-      transition-delay: 0ms;
-      transition-duration: .25s;
-    }
-
     .how-step-num {
       position: relative;
       z-index: 1;
-      align-self: flex-start;
-      border-radius: 999px;
-      border: 1px solid var(--rr-border);
-      color: var(--rr-muted);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 4px 10px;
-      line-height: 1.3;
-      background: rgba(20, 22, 23, .35);
+      font-family: var(--display);
+      font-size: clamp(56px, 5vw, 72px);
+      line-height: .9;
+      letter-spacing: .01em;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(83, 167, 220, .45);
+      transition: -webkit-text-stroke-color .35s var(--rr-ease);
+      user-select: none;
+    }
+
+    .how-card.is-active .how-step-num {
+      -webkit-text-stroke-color: var(--rr-cyan);
     }
 
     .how-card-body {
@@ -2284,18 +2306,6 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-    }
-
-    .how-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: 1px solid var(--rr-border);
-      background: rgba(20, 22, 23, .45);
-      color: var(--rr-cyan);
-      display: grid;
-      place-items: center;
-      margin-bottom: 16px;
     }
 
     .how-card h3 {
@@ -2310,6 +2320,41 @@
       font-size: 16px;
       line-height: 1.55;
       color: var(--rr-muted);
+    }
+
+    .how-card-link,
+    .how-proof {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 0;
+      background: none;
+      border: 0;
+      color: var(--rr-cyan);
+      font-family: var(--rr-body);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .how-card-link:hover span,
+    .how-card-link:focus-visible span,
+    .how-proof:hover span,
+    .how-proof:focus-visible span {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .how-proof img {
+      width: 52px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--rr-border);
+      flex-shrink: 0;
     }
 
     .how-actions {
@@ -2438,8 +2483,14 @@
     }
 
     @media (max-width: 639px) {
-      .how-connector {
-        display: none;
+      .how-stage {
+        padding-top: 0;
+        padding-left: 30px;
+      }
+
+      .how-line {
+        width: 24px;
+        height: 100%;
       }
 
       .how-grid {
@@ -2447,7 +2498,6 @@
       }
 
       .how-card {
-        min-height: 220px;
         padding: 24px;
       }
     }
@@ -2461,8 +2511,12 @@
       }
 
       .how-card::before {
-        opacity: .615;
+        opacity: .25;
         transition: none;
+      }
+
+      .how-line-lit {
+        display: none;
       }
 
       .how-modal,
@@ -5001,25 +5055,16 @@
         <header class="how-head">
           <p class="how-eyebrow">How it works</p>
           <h2 id="howHeading">From photo to fixed, without leaving home.</h2>
-          <p class="how-intro">No booking forms, no panel shop drop-off. Send photos, get an assessment, and Jonny comes to you.</p>
+          <p class="how-intro">No panel shop drop-off. Send photos, get an answer, and Jonny comes to you.</p>
         </header>
 
-        <div class="how-stage">
-          <svg class="how-connector" id="howConnector" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
-            <path id="howConnectorPath" d="M 0 40 C 380 40, 480 62, 600 62 C 720 62, 820 40, 1200 40" stroke="rgba(83, 167, 220, 0.45)" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke" />
+        <div class="how-stage" id="howStage">
+          <svg class="how-line" id="howLine" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+            <path class="how-line-base" id="howLineBase" d="" />
+            <path class="how-line-lit" id="howLineLit" d="" />
           </svg>
 
           <ol class="how-grid" id="howGrid"></ol>
-        </div>
-
-        <div class="how-actions">
-          <button type="button" class="how-video-btn" id="howVideoTrigger">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <polygon points="10 8 16 12 10 16 10 8" />
-            </svg>
-            <span>How to film your dent (watch Jonny's video)</span>
-          </button>
         </div>
       </div>
     </section>
@@ -7436,27 +7481,25 @@
       var HOW_STEPS = [
         {
           num: '01',
-          icon: 'camera',
           title: 'Send photos',
-          text: "A short video or a few photos showing the dent in a reflection, plus your car's make and model, and your suburb."
+          text: "A short video or a few photos showing the dent in a reflection, plus your car's make and model, and your suburb.",
+          extra: 'video'
         },
         {
           num: '02',
-          icon: 'chat',
           title: 'Get an assessment',
           text: 'Jonny reviews them and lets you know whether it can be repaired without paint.'
         },
         {
           num: '03',
-          icon: 'calendar',
-          title: 'Book a time',
-          text: 'Book a time that suits you, at your home or workplace anywhere in Sydney metro.'
+          title: 'Pick a time',
+          text: 'Pick a time that suits you, at your home or workplace anywhere in Sydney metro.'
         },
         {
           num: '04',
-          icon: 'check',
           title: 'Repair on site',
-          text: 'Repaired without paint, so your original factory finish stays. No fix, no charge.'
+          text: 'Repaired without paint, so your original factory finish stays. No fix, no charge.',
+          extra: 'proof'
         }
       ];
 
@@ -7464,83 +7507,54 @@
       var mainEl = document.getElementById('top');
       var section = document.getElementById('how');
       var grid = document.getElementById('howGrid');
-      var connectorPath = document.getElementById('howConnectorPath');
+      var stage = document.getElementById('howStage');
+      var lineSvg = document.getElementById('howLine');
+      var lineBase = document.getElementById('howLineBase');
+      var lineLit = document.getElementById('howLineLit');
       var modal = document.getElementById('howVideoModal');
       var vmBackdrop = document.getElementById('howVmBackdrop');
       var vmClose = document.getElementById('howVmClose');
-      var vmTrigger = document.getElementById('howVideoTrigger');
       var videoEl = document.getElementById('howVideo');
       var vmPlaceholder = document.getElementById('howVmPlaceholder');
       if (!section || !grid) return;
 
       var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var SVG_NS = 'http://www.w3.org/2000/svg';
 
-      function setConnectorBend(factor) {
-        if (!connectorPath) return;
-        var y = (40 + 22 * factor).toFixed(2);
-        connectorPath.setAttribute('d', 'M 0 40 C 380 40, 480 ' + y + ', 600 ' + y + ' C 720 ' + y + ', 820 40, 1200 40');
-      }
-      if (reducedMotion) setConnectorBend(0);
-
-      function makeSvgEl(tag, attrs) {
-        var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
-        for (var k in attrs) {
-          if (Object.prototype.hasOwnProperty.call(attrs, k)) {
-            el.setAttribute(k, attrs[k]);
-          }
-        }
-        return el;
-      }
-
-      function makeStepIcon(kind) {
-        var svg = makeSvgEl('svg', {
-          width: '22',
-          height: '22',
-          viewBox: '0 0 24 24',
-          fill: 'none',
-          stroke: 'currentColor',
-          'stroke-width': '1.8',
-          'stroke-linecap': 'round',
-          'stroke-linejoin': 'round',
-          'aria-hidden': 'true'
-        });
-
-        if (kind === 'camera') {
-          svg.appendChild(makeSvgEl('path', { d: 'M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z' }));
-          svg.appendChild(makeSvgEl('circle', { cx: '12', cy: '13', r: '4' }));
-        } else if (kind === 'chat') {
-          svg.appendChild(makeSvgEl('path', { d: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z' }));
-        } else if (kind === 'calendar') {
-          svg.appendChild(makeSvgEl('rect', { x: '3', y: '4', width: '18', height: '18', rx: '2', ry: '2' }));
-          svg.appendChild(makeSvgEl('line', { x1: '16', y1: '2', x2: '16', y2: '6' }));
-          svg.appendChild(makeSvgEl('line', { x1: '8', y1: '2', x2: '8', y2: '6' }));
-          svg.appendChild(makeSvgEl('line', { x1: '3', y1: '10', x2: '21', y2: '10' }));
-        } else if (kind === 'check') {
-          svg.appendChild(makeSvgEl('path', { d: 'M22 11.08V12a10 10 0 1 1-5.93-9.14' }));
-          svg.appendChild(makeSvgEl('polyline', { points: '22 4 12 14.01 9 11.01' }));
-        }
+      function playIcon() {
+        var svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('width', '20');
+        svg.setAttribute('height', '20');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '1.8');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        var c = document.createElementNS(SVG_NS, 'circle');
+        c.setAttribute('cx', '12'); c.setAttribute('cy', '12'); c.setAttribute('r', '10');
+        var t = document.createElementNS(SVG_NS, 'polygon');
+        t.setAttribute('points', '10 8 16 12 10 16 10 8');
+        svg.appendChild(c); svg.appendChild(t);
         return svg;
       }
 
+      var cards = [];
       for (var i = 0; i < HOW_STEPS.length; i++) {
         var step = HOW_STEPS[i];
         var li = document.createElement('li');
         li.className = 'how-card';
         li.style.setProperty('--how-delay', (i * 90) + 'ms');
 
-        var badge = document.createElement('span');
-        badge.className = 'how-step-num';
-        badge.textContent = step.num;
-        li.appendChild(badge);
+        var num = document.createElement('span');
+        num.className = 'how-step-num';
+        num.setAttribute('aria-hidden', 'true');
+        num.textContent = step.num;
+        li.appendChild(num);
 
         var body = document.createElement('div');
         body.className = 'how-card-body';
-
-        var iconWrap = document.createElement('span');
-        iconWrap.className = 'how-icon';
-        iconWrap.setAttribute('aria-hidden', 'true');
-        iconWrap.appendChild(makeStepIcon(step.icon));
-        body.appendChild(iconWrap);
 
         var h3 = document.createElement('h3');
         h3.textContent = step.title;
@@ -7550,8 +7564,145 @@
         p.textContent = step.text;
         body.appendChild(p);
 
+        if (step.extra === 'video') {
+          var vbtn = document.createElement('button');
+          vbtn.type = 'button';
+          vbtn.className = 'how-card-link';
+          vbtn.id = 'howVideoTrigger';
+          vbtn.appendChild(playIcon());
+          var vspan = document.createElement('span');
+          vspan.textContent = 'Watch how to film your dent';
+          vbtn.appendChild(vspan);
+          body.appendChild(vbtn);
+        } else if (step.extra === 'proof') {
+          var a = document.createElement('a');
+          a.className = 'how-proof';
+          a.href = '#real-repairs';
+          var img = document.createElement('img');
+          img.src = '/assets/aistudio/tesla-after_1e0e90ca.jpg';
+          img.alt = 'Tesla Model Y rear quarter after repair';
+          img.width = 52;
+          img.height = 64;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          a.appendChild(img);
+          var aspan = document.createElement('span');
+          aspan.textContent = 'See real repairs';
+          a.appendChild(aspan);
+          body.appendChild(a);
+        }
+
         li.appendChild(body);
         grid.appendChild(li);
+        cards.push(li);
+      }
+
+      // Reflection line. Geometry is in CSS pixels (viewBox matches the box), so nothing stretches.
+      var lineVertical = false;
+      var lineLen = 0;
+      var kinkPos = 0;
+      var lastP = -1;
+      var mqStacked = window.matchMedia('(max-width: 639px)');
+
+      function layoutLine() {
+        if (!stage || !lineSvg) return;
+        lineVertical = mqStacked.matches;
+        var sr = stage.getBoundingClientRect();
+        var fr = cards[0].getBoundingClientRect();
+        if (lineVertical) {
+          lineLen = Math.max(1, Math.round(sr.height));
+          lineSvg.setAttribute('viewBox', '0 0 24 ' + lineLen);
+          kinkPos = (fr.top - sr.top) + Math.min(110, fr.height * 0.4);
+        } else {
+          lineLen = Math.max(1, Math.round(sr.width));
+          lineSvg.setAttribute('viewBox', '0 0 ' + lineLen + ' 56');
+          kinkPos = (fr.left - sr.left) + fr.width / 2;
+        }
+        lastP = -1;
+      }
+
+      function linePath(depth) {
+        var w = lineVertical ? 56 : 90;
+        var k = Math.max(w, Math.min(lineLen - w, kinkPos));
+        var a = (k - w).toFixed(1), b = (k - w / 2).toFixed(1), c = k.toFixed(1);
+        var e = (k + w / 2).toFixed(1), f = (k + w).toFixed(1);
+        if (lineVertical) {
+          var x = 12, d = (x + depth).toFixed(2);
+          return 'M 12 0 L 12 ' + a + ' C 12 ' + b + ', ' + d + ' ' + b + ', ' + d + ' ' + c +
+            ' C ' + d + ' ' + e + ', 12 ' + e + ', 12 ' + f + ' L 12 ' + lineLen;
+        }
+        var y = 28, dy = (y + depth).toFixed(2);
+        return 'M 0 28 L ' + a + ' 28 C ' + b + ' 28, ' + b + ' ' + dy + ', ' + c + ' ' + dy +
+          ' C ' + e + ' ' + dy + ', ' + e + ' 28, ' + f + ' 28 L ' + lineLen + ' 28';
+      }
+
+      function setActive(idx) {
+        for (var c = 0; c < cards.length; c++) {
+          cards[c].classList.toggle('is-active', c === idx);
+        }
+      }
+
+      function renderLine(prog) {
+        if (!lineBase) return;
+        // Dent is fully out by the time step 04 lights (75% of the scroll range).
+        var straight = Math.min(1, prog / 0.75);
+        var eased = straight * straight * (3 - 2 * straight);
+        var depth = (lineVertical ? 9 : 16) * (1 - eased);
+        var d = linePath(depth);
+        lineBase.setAttribute('d', d);
+        lineLit.setAttribute('d', d);
+        var len = lineLit.getTotalLength();
+        lineLit.style.strokeDasharray = len + ' ' + len;
+        lineLit.style.strokeDashoffset = String(len * (1 - prog));
+        setActive(prog <= 0.001 ? -1 : Math.min(3, Math.floor(prog * 4)));
+      }
+
+      function lineProgress() {
+        var r = stage.getBoundingClientRect();
+        var vh = window.innerHeight || 800;
+        var v = (vh * 0.85 - r.top) / (vh * 0.1 + r.height);
+        return Math.max(0, Math.min(1, v));
+      }
+
+      var lineTicking = false;
+      var lineNear = false;
+      function onLineScroll() {
+        if (!lineNear || lineTicking) return;
+        lineTicking = true;
+        requestAnimationFrame(function () {
+          lineTicking = false;
+          var prog = lineProgress();
+          if (Math.abs(prog - lastP) < 0.002) return;
+          lastP = prog;
+          renderLine(prog);
+        });
+      }
+
+      if (stage && lineSvg) {
+        layoutLine();
+        if (reducedMotion) {
+          lineBase.setAttribute('d', linePath(0));
+        } else {
+          renderLine(lineProgress());
+          window.addEventListener('scroll', onLineScroll, { passive: true });
+          if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (en) {
+              lineNear = en[0].isIntersecting;
+              if (lineNear) onLineScroll();
+            }, { rootMargin: '200px 0px' }).observe(stage);
+          } else {
+            lineNear = true;
+          }
+        }
+        var resizeTimer = null;
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () {
+            layoutLine();
+            if (reducedMotion) lineBase.setAttribute('d', linePath(0));
+            else renderLine(lineProgress());
+          }, 120);
+        });
       }
 
       var lastFocusedEl = null;
@@ -7638,32 +7789,12 @@
 
       var entered = false;
 
-      function easeOutCubic(t) {
-        return 1 - Math.pow(1 - t, 3);
-      }
-
-      function runConnectorReveal() {
-        if (reducedMotion || !connectorPath) {
-          setConnectorBend(0);
-          return;
-        }
-        var start = performance.now();
-        var dur = 1200;
-        function tick(now) {
-          var t = Math.min(1, (now - start) / dur);
-          setConnectorBend(1 - easeOutCubic(t));
-          if (t < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      }
-
       if ('IntersectionObserver' in window) {
         var obs = new IntersectionObserver(function (entries) {
           for (var i = 0; i < entries.length; i++) {
             if (entries[i].isIntersecting && !entered) {
               entered = true;
               section.classList.add('in-view');
-              runConnectorReveal();
               obs.disconnect();
             }
           }
@@ -7671,7 +7802,6 @@
         obs.observe(section);
       } else {
         section.classList.add('in-view');
-        setConnectorBend(0);
       }
     })();
   </script>
