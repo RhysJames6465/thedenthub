@@ -4974,6 +4974,25 @@
       display: none;
     }
 
+    /* Review P3: no single-word last lines in body copy */
+    p,
+    blockquote {
+      text-wrap: pretty;
+    }
+
+    /* Review P3: Jonny facts as a divided list, not cards inside a card */
+    .jonny-tiles {
+      gap: 0 24px;
+    }
+
+    .jonny-tile {
+      padding: 14px 2px;
+      border: 0;
+      border-top: 1px solid var(--rr-border);
+      border-radius: 0;
+      background: none;
+    }
+
     /* Phones: narrower, softer pools so text contrast stays high */
     @media (max-width: 767px) {
       .how {
@@ -5128,7 +5147,7 @@
   <header class="site-header" id="siteHeader">
     <div class="site-header-inner">
       <a class="site-brand" href="#top" aria-label="The Dent Hub home">
-        <img class="site-logo" src="/assets/aistudio/logo_a489970d.svg" alt="" />
+        <img class="site-logo" src="/assets/aistudio/logo_a489970d.svg" alt="" width="155" height="40" />
       </a>
 
       <nav class="site-nav" id="siteNav" aria-label="Main">
@@ -5705,7 +5724,7 @@
       <div class="ft-grid">
         <div class="ft-col" style="--col-delay: 0ms">
           <a class="ft-brand" href="#top" aria-label="The Dent Hub home">
-            <img class="ft-logo" src="/assets/aistudio/logo_a489970d.svg" alt="" height="36" />
+            <img class="ft-logo" src="/assets/aistudio/logo_a489970d.svg" alt="" width="140" height="36" />
           </a>
           <p class="ft-tagline">Mobile paintless dent repair across Sydney metro.</p>
           <a
