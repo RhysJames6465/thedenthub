@@ -2114,7 +2114,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 16px 24px;
     }
 
@@ -4972,6 +4972,19 @@
       padding-top: clamp(72px, 7vw, 104px);
     }
 
+    /* Popular makes flows straight into the quote form: tighter join */
+    .makes {
+      padding-bottom: clamp(24px, 2.5vw, 40px);
+    }
+
+    .makes-foot {
+      margin-top: clamp(16px, 2vw, 28px);
+    }
+
+    .assess {
+      padding-top: clamp(48px, 4.5vw, 64px);
+    }
+
     /* Heading lines read as strike-throughs; the How it works line carries the motif */
     .rr-lines,
     .jonny-lines,
@@ -5370,9 +5383,7 @@
       <div class="makes-row"><ul class="makes-track" data-makes="Toyota,Ford,Mazda,Kia,Hyundai,Mitsubishi,GWM,BYD,MG,Isuzu"></ul></div>
       <div class="makes-row makes-row--reverse"><ul class="makes-track" data-makes="Tesla,Subaru,Volkswagen,Nissan,Honda,Holden,BMW,Mercedes-Benz"></ul></div>
       <div class="makes-foot">
-        <a class="makes-other" href="#assess">Something else? Get a Quote →</a>
         <button type="button" class="makes-pause" id="makesPause" aria-pressed="false">Pause</button>
-        <p class="makes-note">Make names describe the cars Jonny repairs. No affiliation with any manufacturer.</p>
       </div>
     </section>
 
